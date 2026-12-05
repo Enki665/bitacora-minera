@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Del expediente al dato: modelos de lenguaje y obligaciones ambientales mineras</title>
+<style>
+@page { size: A4; margin: 13mm 0 12mm; }
+@page :first { margin-top: 0; }
+:root{
+  --ink:#1d2b28; --muted:#5d6b66; --paper:#ffffff; --card:#ffffff;
+  --forest:#1f3d36; --moss:#2f6b5a; --copper:#b5632c; --copper-soft:#f3e3d6;
+  --line:#ddd5c8; --mint:#e4efe9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:"Caladea","Bitstream Charter",Georgia,serif;font-size:11.2pt;line-height:1.62;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sans{font-family:"Inter",sans-serif}
+
+/* barra de navegador simulada */
+.browser{background:#ece7de;border-bottom:1px solid var(--line);padding:7px 14mm;display:flex;align-items:center;gap:10px;font-family:"Inter",sans-serif;font-size:7.5pt;color:var(--muted)}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#c9c1b3}
+.url{flex:1;background:#fbf9f5;border-radius:20px;padding:3px 12px;color:#6f7b76}
+
+/* cabecera del blog */
+.masthead{background:var(--forest);color:#f3efe6;padding:9mm 14mm 0}
+.brand{display:flex;justify-content:space-between;align-items:center;font-family:"Inter",sans-serif}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.3px;font-size:12pt}
+.logo small{display:block;font-weight:400;font-size:7.4pt;color:#b9c9c2;letter-spacing:1.2px;text-transform:uppercase}
+.nav{font-size:8pt;color:#b9c9c2;display:flex;gap:16px}
+.nav b{color:#fff;font-weight:600;border-bottom:2px solid var(--copper);padding-bottom:2px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:9mm;align-items:center;padding:10mm 0 9mm}
+.kicker{font-family:"Inter",sans-serif;font-size:7.6pt;letter-spacing:1.6px;text-transform:uppercase;color:#e7b48f;margin-bottom:9px}
+h1{font-family:"Inter Display","Inter",sans-serif;font-weight:700;font-size:25pt;line-height:1.08;letter-spacing:-.4px;margin-bottom:10px}
+h1 em{font-style:normal;color:#e7b48f}
+.dek{font-size:11.2pt;color:#d6e0db;line-height:1.5}
+.meta{font-family:"Inter",sans-serif;font-size:7.8pt;color:#b9c9c2;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.meta b{color:#fff;font-weight:600}
+.tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-family:"Inter",sans-serif;font-size:7pt;padding:2px 8px;border-radius:20px;border:1px solid #4b7266;color:#cfe0d8}
+.hero svg{width:100%;height:auto}
+.ficha{background:#183229;margin:0 -14mm;padding:4mm 14mm;font-family:"Inter",sans-serif;font-size:7.6pt;color:#b9c9c2;display:grid;grid-template-columns:repeat(4,auto);gap:4px 14px;justify-content:space-between}
+.ficha b{color:#f3efe6;font-weight:600;display:block;font-size:8.2pt}
+
+/* cuerpo */
+.wrap{padding:9mm 14mm 6mm}
+.question{background:#fbf8f3;border:1px solid var(--line);border-left:5px solid var(--copper);border-radius:8px;padding:12px 16px;margin-bottom:8mm;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.question .q{font-family:"Inter Display","Inter",sans-serif;font-size:30pt;font-weight:700;color:var(--copper);line-height:1}
+.question p{font-style:italic}
+.question .lbl,.label{font-family:"Inter",sans-serif;font-style:normal;font-size:7.2pt;letter-spacing:1.4px;text-transform:uppercase;color:var(--moss);font-weight:700;display:block;margin-bottom:3px}
+
+section{margin-bottom:7.5mm}
+.sec-head{break-after:avoid}
+.two,.steps,.metrics,aside,pre,.quote,.question,.refs li,.ods{break-inside:avoid}
+.closing{break-inside:avoid}
+.sec-head{display:flex;align-items:baseline;gap:11px;margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.num{font-family:"Inter Display","Inter",sans-serif;font-weight:800;font-size:19pt;color:var(--copper);line-height:1;min-width:30px}
+h2{font-family:"Inter",sans-serif;font-weight:700;font-size:12.6pt;line-height:1.28;color:var(--forest)}
+.sec-label{font-family:"Inter",sans-serif;font-size:7.2pt;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+p.body{text-align:justify;hyphens:auto}
+.intro p.body::first-letter{font-family:"Inter Display","Inter",sans-serif;float:left;font-size:34pt;line-height:.9;font-weight:700;color:var(--forest);padding:4px 7px 0 0}
+
+.two{display:grid;grid-template-columns:1fr 62mm;gap:7mm;align-items:start}
+aside.note{background:var(--mint);border-radius:8px;padding:11px 13px;font-family:"Inter",sans-serif;font-size:8.2pt;line-height:1.45;color:#284a40}
+aside.note.copper{background:var(--copper-soft);color:#5b3216}
+aside.note .big{font-family:"Inter Display","Inter",sans-serif;font-size:24pt;font-weight:800;line-height:1;display:block;margin:2px 0 4px}
+pre.json{background:#14261f;color:#d9e7df;font-family:"DejaVu Sans Mono",monospace;font-size:7.4pt;line-height:1.5;border-radius:8px;padding:10px 12px;white-space:pre-wrap}
+pre.json .k{color:#e7b48f} pre.json .s{color:#a9d8bf} pre.json .c{color:#7f978d}
+.cap{font-family:"Inter",sans-serif;font-size:7pt;color:var(--muted);margin-top:4px}
+
+.quote{margin:5mm 0 7mm;padding:6px 0 6px 16px;border-left:3px solid var(--moss);font-family:"Inter Display","Inter",sans-serif;font-size:13.5pt;line-height:1.35;color:var(--forest);font-weight:500}
+
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:"Inter",sans-serif;font-size:7.8pt;line-height:1.4;color:var(--muted)}
+.step b{display:block;color:var(--forest);font-size:8.4pt;margin-bottom:2px}
+
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.metric{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;font-family:"Inter",sans-serif;font-size:7.8pt;color:var(--muted);line-height:1.4}
+.metric b{display:block;color:var(--copper);font-size:9pt;margin-bottom:2px}
+
+.closing{background:var(--forest);color:#eef2ee;border-radius:10px;padding:13px 17px 15px}
+.closing h2{color:#fff}
+.closing .sec-head{border-color:#3f6359}
+.closing .sec-label{color:#b9c9c2}
+.ods{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:"Inter",sans-serif;font-size:7.8pt;color:#cfe0d8}
+.ods .badge{background:#1a5f8a;color:#fff;font-weight:800;font-size:12pt;border-radius:6px;padding:4px 8px}
+
+.refs h2{margin-bottom:6px}
+.refs ol{list-style:none}
+.refs li{padding-left:1.27cm;text-indent:-1.27cm;font-size:9.6pt;line-height:1.5;margin-bottom:5px;word-break:break-word}
+footer{border-top:1px solid var(--line);margin:4mm 14mm 0;padding:5mm 0 9mm;font-family:"Inter",sans-serif;font-size:7.4pt;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.pb{break-before:page}
+
+@media screen{
+  html,body{font-size:17px}
+  body{max-width:1000px;margin:0 auto;box-shadow:0 0 0 1px #e6e0d6}
+  html{background:#efebe3}
+  .browser{display:none}
+  .masthead,.browser{padding-left:6%;padding-right:6%}
+  .ficha{margin:0 -6.82%;padding-left:6%;padding-right:6%}
+  .wrap{padding:40px 6% 24px}
+  footer{margin:16px 6% 0}
+  .refs li{font-size:15px}
+}
+@media screen and (max-width:720px){
+  .hero,.two,.steps,.metrics{grid-template-columns:minmax(0,1fr)}
+  .ficha{grid-template-columns:1fr 1fr}
+  .nav{display:none}
+  h1{font-size:30px}
+  .browser .url{font-size:11px}
+  footer{flex-direction:column}
+}
+</style>
+
+<style>
+/* navegación */
+a{color:inherit}
+.progress{position:sticky;top:0;height:4px;background:#183229;z-index:20}
+.progress span{display:block;height:100%;width:0;background:var(--copper);transition:width .35s}
+.nav a{text-decoration:none;color:#b9c9c2;padding-bottom:2px;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff}
+.nav a.on{color:#fff;font-weight:600;border-color:var(--copper)}
+.logo{text-decoration:none;color:inherit}
+.menu-btn{display:none;background:none;border:1px solid #4b7266;color:#fff;border-radius:6px;font-size:18px;width:44px;height:40px;cursor:pointer}
+.masthead{padding-bottom:7mm}
+.masthead.home{padding-bottom:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:34px;align-items:start}
+.layout.home{grid-template-columns:minmax(0,1fr)}
+.layout.home .side{display:none}
+.side{position:sticky;top:18px;font-family:"Inter",sans-serif;font-size:13px}
+.side .label{margin-bottom:8px}
+.side ol{list-style:none;border-left:2px solid var(--line)}
+.side li a{display:flex;gap:9px;text-decoration:none;color:var(--muted);padding:6px 10px;margin-left:-2px;border-left:2px solid transparent;line-height:1.35}
+.side li a span{font-weight:700;color:#b7a993;min-width:18px}
+.side li a:hover{color:var(--forest)}
+.side li a.on{color:var(--forest);font-weight:600;border-color:var(--copper);background:#fbf6f0}
+.side li a.on span{color:var(--copper)}
+.side li a.done span{color:var(--moss)}
+.side .hint{margin-top:12px;font-size:11.5px;color:#8a958f}
+.page{display:none}
+.page.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.crumb{font-family:"Inter",sans-serif;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.crumb a{color:var(--moss);text-decoration:none;font-weight:600}
+.pos{font-family:"Inter",sans-serif;font-size:11.5px;color:#9a9f9b;margin-bottom:14px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 10px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:12px 15px;font-family:"Inter",sans-serif;background:#fff;transition:border-color .2s,transform .2s}
+.pager a:hover{border-color:var(--copper);transform:translateY(-2px)}
+.pager small{display:block;color:var(--copper);font-size:12px;font-weight:600;margin-bottom:3px}
+.pager b{color:var(--forest);font-size:14px;line-height:1.3}
+.pager .nx{text-align:right}
+.home-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}
+.h2b{font-family:"Inter",sans-serif;font-size:20px;color:var(--forest)}
+.start{font-family:"Inter",sans-serif;background:var(--copper);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 16px;border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:#fff;font-family:"Inter",sans-serif;transition:border-color .2s,transform .2s,box-shadow .2s}
+.card:hover{border-color:var(--copper);transform:translateY(-3px);box-shadow:0 8px 20px rgba(31,61,54,.08)}
+.card .ck{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--copper);font-weight:700}
+.card b{color:var(--forest);font-size:15px;line-height:1.3}
+.card .cd{color:var(--muted);font-size:13px;line-height:1.45;flex:1}
+.card .cm{color:var(--moss);font-size:12.5px;font-weight:600}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;font-family:"Inter",sans-serif;font-size:14px}
+.about div{background:#fbf8f3;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.keys{font-family:"Inter",sans-serif;font-size:11.5px;color:#8a958f}
+@media screen and (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media screen and (max-width:720px){
+ .menu-btn{display:block}
+ .nav{display:none;position:absolute;right:6%;top:64px;flex-direction:column;background:#183229;border:1px solid #4b7266;border-radius:8px;padding:10px 16px;gap:10px;z-index:30}
+ .nav.open{display:flex}
+ .brand{position:relative}
+ .pager,.about{grid-template-columns:1fr}.pager .nx{text-align:left}
+ .home-head{flex-direction:column;align-items:flex-start;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{
+ .progress,.side,.pager,.crumb,.pos,.menu-btn,.nav,#p-inicio .home-head,#p-inicio .cards,#p-acerca{display:none!important}
+ .page{display:block!important;animation:none}
+ .layout{display:block}
+ .only-home{display:grid!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<header class="masthead">
+  <div class="brand">
+    <a class="logo" href="#inicio">
+      <svg width="30" height="30" viewBox="0 0 30 30"><path d="M3 24 L11 9 L16 17 L20 11 L27 24 Z" fill="#e7b48f"/><circle cx="21" cy="7" r="3" fill="#7fbfa6"/></svg>
+      <div>Bitácora Minero-Ambiental<small>Ciencia de datos al servicio de la fiscalización</small></div></a>
+    <nav class="nav" id="nav"><a href="#inicio" data-nav="inicio">Inicio</a><a href="#introduccion" data-nav="entrada">La entrada</a><a href="#referencias" data-nav="referencias">Referencias</a><a href="#acerca" data-nav="acerca">Acerca de</a></nav><button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </div>
+
+  <div class="hero only-home">
+    <div>
+      <div class="kicker">Texto expositivo académico</div>
+      <h1>Del expediente al dato: <em>modelos de lenguaje</em> para leer las obligaciones ambientales de la minería peruana</h1>
+      <p class="dek">Aplicación de modelos de lenguaje en la extracción estructurada de obligaciones ambientales en los instrumentos de gestión ambiental del subsector minero en el Perú (2015-2025)</p>
+      <div class="meta"><span>Por <b>Edgar Aldair Quispe Huaman</b></span><span>Lectura: 8 min</span></div>
+      <div class="tags"><span class="tag">#ModelosDeLenguaje</span><span class="tag">#FiscalizaciónAmbiental</span><span class="tag">#OEFA</span><span class="tag">#Minería</span><span class="tag">#ODS16</span></div>
+    </div>
+    <svg viewBox="0 0 260 200" role="img" aria-label="Flujo: instrumento de gestión ambiental, modelo de lenguaje y registro estructurado">
+      <!-- documento -->
+      <rect x="8" y="40" width="62" height="80" rx="6" fill="#f3efe6"/>
+      <path d="M54 40 L70 56 L54 56 Z" fill="#d9d1c3"/>
+      <rect x="16" y="62" width="44" height="4" rx="2" fill="#b9b0a2"/>
+      <rect x="16" y="72" width="38" height="4" rx="2" fill="#b9b0a2"/>
+      <rect x="16" y="82" width="44" height="4" rx="2" fill="#e7b48f"/>
+      <rect x="16" y="92" width="30" height="4" rx="2" fill="#b9b0a2"/>
+      <rect x="16" y="102" width="40" height="4" rx="2" fill="#b9b0a2"/>
+      <text x="39" y="136" text-anchor="middle" font-family="Inter" font-size="9" fill="#d6e0db">IGA</text>
+      <!-- flecha -->
+      <path d="M76 80 L98 80" stroke="#e7b48f" stroke-width="2.5" marker-end="url(#a)"/>
+      <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#e7b48f"/></marker></defs>
+      <!-- modelo -->
+      <circle cx="132" cy="80" r="30" fill="#2f6b5a"/>
+      <g stroke="#a9d8bf" stroke-width="1.2" fill="#e4efe9">
+        <line x1="118" y1="68" x2="132" y2="80"/><line x1="118" y1="92" x2="132" y2="80"/><line x1="132" y1="80" x2="147" y2="68"/><line x1="132" y1="80" x2="147" y2="92"/><line x1="118" y1="68" x2="147" y2="92"/>
+        <circle cx="118" cy="68" r="4"/><circle cx="118" cy="92" r="4"/><circle cx="132" cy="80" r="5"/><circle cx="147" cy="68" r="4"/><circle cx="147" cy="92" r="4"/>
+      </g>
+      <text x="132" y="128" text-anchor="middle" font-family="Inter" font-size="9" fill="#d6e0db">Modelo de lenguaje</text>
+      <path d="M166 80 L186 80" stroke="#e7b48f" stroke-width="2.5" marker-end="url(#a)"/>
+      <!-- registro -->
+      <rect x="190" y="44" width="64" height="72" rx="6" fill="#14261f" stroke="#4b7266"/>
+      <text x="198" y="60" font-family="DejaVu Sans Mono" font-size="7" fill="#e7b48f">{ obligación</text>
+      <text x="198" y="74" font-family="DejaVu Sans Mono" font-size="7" fill="#a9d8bf">  componente</text>
+      <text x="198" y="88" font-family="DejaVu Sans Mono" font-size="7" fill="#a9d8bf">  plazo</text>
+      <text x="198" y="102" font-family="DejaVu Sans Mono" font-size="7" fill="#a9d8bf">  frecuencia }</text>
+      <text x="222" y="136" text-anchor="middle" font-family="Inter" font-size="9" fill="#d6e0db">Registro</text>
+      <!-- validación -->
+      <path d="M222 148 Q222 178 132 178 Q60 178 40 150" stroke="#7fbfa6" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+      <text x="132" y="194" text-anchor="middle" font-family="Inter" font-size="8.5" fill="#7fbfa6">validación con especialistas</text>
+    </svg>
+  </div>
+
+  <div class="ficha only-home">
+    <div>Curso<b>Comunicación y Redacción Científica 2026-2</b></div>
+    <div>Actividad<b>Evaluación continua 3</b></div>
+    <div>Integrante<b>Quispe Huaman, Edgar Aldair</b></div>
+    <div>ID<b>100220055</b></div>
+  </div>
+</header>
+<main class="wrap"><div class="layout" id="layout">
+<div class="content">
+<article class="page" id="p-inicio" data-id="inicio">
+<div class="question">
+    <div class="q">?</div>
+    <p><span class="lbl">Pregunta que guía esta entrada</span>¿De qué manera la aplicación de modelos de lenguaje contribuye a la extracción estructurada de las obligaciones ambientales contenidas en los instrumentos de gestión ambiental del subsector minero en el Perú durante el periodo 2015-2025?</p>
+  </div>
+<div class="home-head"><h2 class="h2b">Recorre la entrada</h2><a class="start" href="#introduccion">Empezar a leer →</a></div>
+<div class="cards"><a class="card" href="#introduccion"><span class="ck">Introducción</span><b>Introducción</b><span class="cd">Por qué el Estado necesita leer más rápido los compromisos ambientales de la minería.</span><span class="cm">Leer · 2 min →</span></a><a class="card" href="#subtema-1"><span class="ck">Desarrollo · 01</span><b>Los IGA como fuente de obligaciones</b><span class="cd">De dónde nacen las obligaciones que un titular minero debe cumplir.</span><span class="cm">Leer · 1 min →</span></a><a class="card" href="#subtema-2"><span class="ck">Desarrollo · 02</span><b>Límites de la revisión manual</b><span class="cd">Por qué identificar obligaciones a mano frena la fiscalización.</span><span class="cm">Leer · 1 min →</span></a><a class="card" href="#subtema-3"><span class="ck">Desarrollo · 03</span><b>Modelos de lenguaje y extracción</b><span class="cd">Cómo un modelo convierte un texto técnico en registros ordenados.</span><span class="cm">Leer · 1 min →</span></a><a class="card" href="#subtema-4"><span class="ck">Desarrollo · 04</span><b>Adaptación: zero-shot, few-shot, LoRA y QLoRA</b><span class="cd">Dos caminos para especializar un modelo en el dominio minero-ambiental.</span><span class="cm">Leer · 1 min →</span></a><a class="card" href="#subtema-5"><span class="ck">Desarrollo · 05</span><b>Evaluación frente a la revisión experta</b><span class="cd">Cómo saber si el modelo es confiable: precisión y exhaustividad.</span><span class="cm">Leer · 1 min →</span></a><a class="card" href="#cierre"><span class="ck">Cierre</span><b>Cierre</b><span class="cd">Una herramienta para el fiscalizador, no un reemplazo.</span><span class="cm">Leer · 1 min →</span></a><a class="card" href="#referencias"><span class="ck">APA 7.ª edición</span><b>Referencias</b><span class="cd">Las diez fuentes citadas en la entrada.</span><span class="cm">Leer →</span></a></div>
+</article>
+<article class="page" id="p-introduccion" data-id="introduccion"><nav class="crumb"><a href="#inicio">Inicio</a> › <span>Introducción</span></nav><div class="pos">Parte 1 de 8</div>
+<section class="intro">
+    <div class="sec-head"><div><div class="sec-label">Introducción</div><h2>Un Estado que necesita leer más rápido</h2></div></div>
+    <p class="body">La minería es una de las actividades económicas más importantes del Perú y, al mismo tiempo, una de las que mayor presión ejerce sobre el ambiente. Por ello, el Organismo de Evaluación y Fiscalización Ambiental (OEFA) y las demás entidades de fiscalización deben verificar que los titulares mineros cumplan los compromisos que asumieron para operar. Sin embargo, esos compromisos se encuentran dispersos en documentos extensos y técnicos, cuya revisión manual demanda tiempo y personal especializado. En este contexto, los modelos de lenguaje, capaces de leer grandes volúmenes de texto y de ordenar su contenido, aparecen como una alternativa para apoyar esta tarea. Así, el presente texto busca explicar de qué manera su aplicación contribuye a la extracción estructurada de las obligaciones ambientales contenidas en los instrumentos de gestión ambiental del subsector minero. Para ello, expone, en primer lugar, el papel de estos instrumentos como fuente de obligaciones fiscalizables; en segundo lugar, las limitaciones de su identificación manual; en tercer lugar, el funcionamiento de los modelos de lenguaje como herramientas de extracción; luego, las estrategias para adaptarlos al dominio minero-ambiental y, finalmente, la forma de evaluar su desempeño frente a la revisión experta.</p>
+  </section>
+<div class="pager"><a class="pv" href="#inicio"><small>← Volver</small><b>Inicio</b></a><a class="nx" href="#subtema-1"><small>Siguiente →</small><b>Los IGA como fuente de obligaciones</b></a></div></article>
+<article class="page" id="p-subtema-1" data-id="subtema-1"><nav class="crumb"><a href="#inicio">Inicio</a> › <span>Desarrollo · 01</span></nav><div class="pos">Parte 2 de 8</div>
+<section>
+    <div class="sec-head"><div class="num">01</div><div><div class="sec-label">Desarrollo</div><h2>Los instrumentos de gestión ambiental del subsector minero como fuente de obligaciones ambientales fiscalizables en el Perú</h2></div></div>
+    <div class="two">
+      <p class="body">En el Perú, los instrumentos de gestión ambiental (IGA) son la principal fuente de las obligaciones que un titular minero debe cumplir frente al Estado. Estos documentos, como los estudios de impacto ambiental, reúnen los compromisos de prevención, control y mitigación que la empresa asume para poder operar. Una vez aprobados, dichos compromisos dejan de ser simples propuestas y se convierten en exigencias que la autoridad puede verificar. En ese sentido, Choque Alayo (2023) explica que las obligaciones fiscalizables provienen de la legislación ambiental, de los IGA y de los mandatos de la autoridad competente. Por ejemplo, el compromiso de monitorear trimestralmente la calidad del agua en un punto determinado constituye una obligación concreta, con plazo y frecuencia definidos. Asimismo, cuando estas obligaciones se incumplen, pueden producirse afectaciones en el entorno, cuyo vínculo con la actividad minera debe demostrarse técnicamente (Pérez Pascual, 2021).</p>
+      <aside class="note"><span class="label">Las tres fuentes</span>Según Choque Alayo (2023), una obligación fiscalizable puede nacer de:<br><br>① la legislación ambiental<br>② los instrumentos de gestión ambiental<br>③ los mandatos de la autoridad competente</aside>
+    </div>
+  </section>
+<div class="pager"><a class="pv" href="#introduccion"><small>← Anterior</small><b>Introducción</b></a><a class="nx" href="#subtema-2"><small>Siguiente →</small><b>Límites de la revisión manual</b></a></div></article>
+<article class="page" id="p-subtema-2" data-id="subtema-2"><nav class="crumb"><a href="#inicio">Inicio</a> › <span>Desarrollo · 02</span></nav><div class="pos">Parte 3 de 8</div>
+<section>
+    <div class="sec-head"><div class="num">02</div><div><div class="sec-label">Desarrollo</div><h2>Las limitaciones de la identificación manual de obligaciones ambientales en la fiscalización ambiental a cargo del OEFA</h2></div></div>
+    <p class="body">Sin embargo, la identificación de estas obligaciones todavía depende, en gran medida, de la revisión manual que realizan los especialistas. Los IGA mineros suelen ser documentos extensos, con anexos técnicos, cuadros y un lenguaje normativo que dificulta ubicar cada compromiso. Además, esta tarea se suma a las limitaciones de personal y presupuesto que enfrentan las entidades fiscalizadoras. Al respecto, Ulloa-Rodríguez (2024) encontró que, entre 2019 y 2020, varios gobiernos regionales tuvieron un bajo desempeño en la fiscalización ambiental de la minería. De hecho, este autor señala que casi no se impusieron sanciones, pese a la existencia de reglamentos de supervisión. Por su parte, el OEFA ha orientado su labor hacia un enfoque responsivo, que ajusta la respuesta del Estado al comportamiento de cada administrado (Huaman Taboada, 2022). No obstante, este enfoque exige conocer con rapidez y precisión qué obligaciones debe cumplir cada titular.</p>
+    <div class="quote">Fiscalizar según el comportamiento de cada titular exige, primero, saber con precisión qué debe cumplir.</div>
+  </section>
+<div class="pager"><a class="pv" href="#subtema-1"><small>← Anterior</small><b>Los IGA como fuente de obligaciones</b></a><a class="nx" href="#subtema-3"><small>Siguiente →</small><b>Modelos de lenguaje y extracción</b></a></div></article>
+<article class="page" id="p-subtema-3" data-id="subtema-3"><nav class="crumb"><a href="#inicio">Inicio</a> › <span>Desarrollo · 03</span></nav><div class="pos">Parte 4 de 8</div>
+<section>
+    <div class="sec-head"><div class="num">03</div><div><div class="sec-label">Desarrollo</div><h2>Los modelos de lenguaje grandes y pequeños como herramientas para la extracción estructurada de información en textos técnico-normativos</h2></div></div>
+    <div class="two">
+      <p class="body">Frente a esta problemática, los modelos de lenguaje se presentan como una herramienta capaz de leer textos especializados y convertirlos en información ordenada. Estos modelos, entrenados con grandes volúmenes de texto, pueden reconocer entidades, relaciones y datos clave dentro de un documento. Luego, son capaces de devolver esa información en formatos estructurados, como tablas o registros JSON. En esa línea, Dagdelen et al. (2024) demostraron que modelos como GPT-3 y Llama-2, ajustados con pocos ejemplos, logran extraer registros estructurados de textos científicos complejos. Del mismo modo, en el ámbito hispanohablante se han empleado estos modelos para extraer automáticamente datos de documentos estructurados (Gómez Falcón, 2025). Así, cada obligación de un IGA podría transformarse en un registro con su descripción, componente, plazo y frecuencia.</p>
+      <div>
+<pre class="json"><span class="c">// registro extraído de un IGA</span>
+{
+  <span class="k">"obligacion"</span>: <span class="s">"Monitorear la calidad
+    del agua superficial"</span>,
+  <span class="k">"componente"</span>: <span class="s">"Agua"</span>,
+  <span class="k">"punto"</span>: <span class="s">"Estación de monitoreo
+    aguas abajo"</span>,
+  <span class="k">"frecuencia"</span>: <span class="s">"Trimestral"</span>,
+  <span class="k">"plazo"</span>: <span class="s">"Durante la operación"</span>
+}</pre>
+        <p class="cap">Ejemplo ilustrativo, elaborado a partir del caso descrito en el apartado 01.</p>
+      </div>
+    </div>
+  </section>
+<div class="pager"><a class="pv" href="#subtema-2"><small>← Anterior</small><b>Límites de la revisión manual</b></a><a class="nx" href="#subtema-4"><small>Siguiente →</small><b>Adaptación: zero-shot, few-shot, LoRA y QLoRA</b></a></div></article>
+<article class="page" id="p-subtema-4" data-id="subtema-4"><nav class="crumb"><a href="#inicio">Inicio</a> › <span>Desarrollo · 04</span></nav><div class="pos">Parte 5 de 8</div>
+<section>
+    <div class="sec-head"><div class="num">04</div><div><div class="sec-label">Desarrollo</div><h2>Las estrategias de adaptación de modelos de lenguaje (zero-shot, few-shot, LoRA y QLoRA) para el dominio ambiental minero</h2></div></div>
+    <p class="body">Ahora bien, para que un modelo de lenguaje funcione correctamente en el sector minero-ambiental, es necesario adaptarlo a ese dominio. La forma más sencilla consiste en darle instrucciones, ya sea sin ejemplos (zero-shot) o con algunos ejemplos (few-shot). La otra opción consiste en reentrenarlo parcialmente con textos del propio sector. En este segundo caso, Ding et al. (2023) explican que los métodos de ajuste eficiente modifican solo una pequeña parte de los parámetros del modelo, lo cual reduce considerablemente el costo de cómputo y de almacenamiento. Entre estos métodos destacan LoRA y QLoRA, que permiten especializar un modelo con equipos de menor capacidad. Además, este tipo de ajuste puede realizarse dentro de la propia institución, lo que favorece el manejo de información privada sin enviarla a servicios externos (Amores Parra, 2025).</p>
+    <div class="steps">
+      <div class="step"><b>Camino 1 · Instrucciones</b>Zero-shot (sin ejemplos) o few-shot (con algunos ejemplos). No modifica el modelo.</div>
+      <div class="step"><b>Camino 2 · Ajuste eficiente</b>LoRA y QLoRA reentrenan solo una pequeña parte de los parámetros con textos del sector.</div>
+    </div>
+  </section>
+<div class="pager"><a class="pv" href="#subtema-3"><small>← Anterior</small><b>Modelos de lenguaje y extracción</b></a><a class="nx" href="#subtema-5"><small>Siguiente →</small><b>Evaluación frente a la revisión experta</b></a></div></article>
+<article class="page" id="p-subtema-5" data-id="subtema-5"><nav class="crumb"><a href="#inicio">Inicio</a> › <span>Desarrollo · 05</span></nav><div class="pos">Parte 6 de 8</div>
+<section>
+    <div class="sec-head"><div class="num">05</div><div><div class="sec-label">Desarrollo</div><h2>La evaluación del desempeño de los modelos de lenguaje frente a la revisión experta en la extracción de obligaciones ambientales</h2></div></div>
+    <div class="two">
+      <p class="body">En efecto, la utilidad de estos modelos depende de qué tan exactos sean sus resultados en comparación con la revisión de un especialista. Para medirlo, se emplean métricas como la precisión, que indica cuántas obligaciones extraídas son correctas, y la exhaustividad, que indica cuántas obligaciones reales fueron encontradas. Así, Polak y Morgan (2024) propusieron un método de instrucciones encadenadas con preguntas de verificación, con el cual los mejores modelos alcanzaron valores cercanos al 90 % en ambas métricas. Asimismo, conviene evaluar estos modelos con textos en español, puesto que los IGA peruanos están redactados en este idioma y ya se han estudiado sus usos y aplicaciones en esta lengua (Mena Guitarra, 2023). De esta manera, la comparación con un conjunto de obligaciones revisadas por expertos permitiría saber si el modelo es confiable para apoyar la fiscalización.</p>
+      <aside class="note copper"><span class="label" style="color:#8a4a20">Dato clave</span><span class="big">≈ 90 %</span>de precisión y de exhaustividad alcanzaron los mejores modelos con instrucciones encadenadas y preguntas de verificación (Polak y Morgan, 2024).</aside>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>Precisión</b>De las obligaciones que extrajo el modelo, ¿cuántas son correctas?</div>
+      <div class="metric"><b>Exhaustividad</b>De las obligaciones reales del IGA, ¿cuántas encontró el modelo?</div>
+    </div>
+  </section>
+<div class="pager"><a class="pv" href="#subtema-4"><small>← Anterior</small><b>Adaptación: zero-shot, few-shot, LoRA y QLoRA</b></a><a class="nx" href="#cierre"><small>Siguiente →</small><b>Cierre</b></a></div></article>
+<article class="page" id="p-cierre" data-id="cierre"><nav class="crumb"><a href="#inicio">Inicio</a> › <span>Cierre</span></nav><div class="pos">Parte 7 de 8</div>
+<section class="closing">
+    <div class="sec-head"><div><div class="sec-label">Cierre</div><h2>Una herramienta para el fiscalizador, no un reemplazo</h2></div></div>
+    <p class="body">En conclusión, los modelos de lenguaje pueden contribuir de manera significativa a la extracción estructurada de las obligaciones ambientales de los IGA mineros, siempre que se apliquen con criterio técnico. Como se ha expuesto, estos instrumentos concentran compromisos verificables; no obstante, su identificación manual resulta lenta frente a las limitaciones de personal y presupuesto de las entidades fiscalizadoras. Ante ello, los modelos de lenguaje permiten convertir el texto de dichos documentos en registros ordenados, mientras que los métodos de ajuste eficiente, como LoRA y QLoRA, facilitan su adaptación al dominio minero-ambiental con recursos limitados y dentro de la propia institución. Aun así, su utilidad no está garantizada, pues depende de que sus resultados se validen con métricas de precisión y exhaustividad frente a la revisión de especialistas y con textos en español. Por ello, estas herramientas deben entenderse como un apoyo al fiscalizador y no como su reemplazo. En adelante, sería conveniente construir un conjunto de obligaciones revisadas por expertos que permita evaluarlas en casos reales y, de este modo, fortalecer una fiscalización ambiental más oportuna, transparente y eficaz.</p>
+    <div class="ods"><span class="badge">16</span><span>Este tema se vincula con el ODS 16, <b style="color:#fff">Paz, justicia e instituciones sólidas</b>: instituciones de fiscalización más eficaces y transparentes.</span></div>
+  </section>
+<div class="pager"><a class="pv" href="#subtema-5"><small>← Anterior</small><b>Evaluación frente a la revisión experta</b></a><a class="nx" href="#referencias"><small>Siguiente →</small><b>Referencias</b></a></div></article>
+<article class="page" id="p-referencias" data-id="referencias"><nav class="crumb"><a href="#inicio">Inicio</a> › <span>APA 7.ª edición</span></nav><div class="pos">Parte 8 de 8</div>
+<section class="refs">
+    <div class="sec-head"><div><div class="sec-label">APA 7.ª edición</div><h2>Referencias</h2></div></div>
+    <ol>
+      <li>Amores Parra, S. (2025). <i>Ajuste fino de un LLM orientado al manejo eficiente de información privada</i> [Tesis de maestría, Universidad Pontificia Comillas]. Repositorio Comillas. http://hdl.handle.net/11531/94552</li>
+      <li>Choque Alayo, V. S. (2023). La minería artesanal en Perú: consecuencias medioambientales. <i>Observatorio Medioambiental, 26</i>, 207–228. https://doi.org/10.5209/OBMD.93026</li>
+      <li>Dagdelen, J., Dunn, A., Lee, S., Walker, N., Rosen, A. S., Ceder, G., Persson, K. A. y Jain, A. (2024). Structured information extraction from scientific text with large language models. <i>Nature Communications, 15</i>(1), Artículo 1418. https://doi.org/10.1038/s41467-024-45563-x</li>
+      <li>Ding, N., Qin, Y., Yang, G., Wei, F., Yang, Z., Su, Y., Hu, S., Chen, Y., Chan, C.-M., Chen, W., Yi, J., Zhao, W., Wang, X., Liu, Z., Zheng, H.-T., Chen, J., Liu, Y., Tang, J., Li, J. y Sun, M. (2023). Parameter-efficient fine-tuning of large-scale pre-trained language models. <i>Nature Machine Intelligence, 5</i>(3), 220–235. https://doi.org/10.1038/s42256-023-00626-4</li>
+      <li>Gómez Falcón, J. (2025). <i>Extracción automática de información de documentos estructurados usando modelos extensos de lenguaje</i> [Trabajo de fin de grado, Universidad de Las Palmas de Gran Canaria]. accedaCRIS. https://accedacris.ulpgc.es/handle/10553/143125</li>
+      <li>Huaman Taboada, P. C. M. (2022). <i>Implicancias del enfoque responsivo en las labores de fiscalización minero-ambiental del OEFA</i> [Trabajo académico de segunda especialidad, Pontificia Universidad Católica del Perú]. Repositorio de Tesis PUCP. http://hdl.handle.net/20.500.12404/24711</li>
+      <li>Mena Guitarra, S. D. (2023). <i>Usos y aplicaciones de modelos de lenguaje masivos en español</i> [Trabajo de fin de carrera, Universidad San Francisco de Quito]. Repositorio Digital USFQ. https://repositorio.usfq.edu.ec/bitstream/23000/13665/1/212779.pdf</li>
+      <li>Pérez Pascual, M. D. (2021). <i>Evaluación del nexo causal de la afectación en el área de influencia de una unidad minera</i> [Tesis de licenciatura, Universidad Nacional de Ingeniería]. Repositorio Institucional UNI. http://hdl.handle.net/20.500.14076/22423</li>
+      <li>Polak, M. P. y Morgan, D. (2024). Extracting accurate materials data from research papers with conversational language models and prompt engineering. <i>Nature Communications, 15</i>(1), Artículo 1569. https://doi.org/10.1038/s41467-024-45914-8</li>
+      <li>Ulloa-Rodríguez, Y. A. (2024). Desempeño de la fiscalización ambiental de los gobiernos regionales del Perú a la minería durante el periodo 2019–2020. <i>REBIOL, 44</i>(1), 64–71. https://doi.org/10.17268/rebiol.2024.44.01.06</li>
+    </ol>
+  </section>
+<div class="pager"><a class="pv" href="#cierre"><small>← Anterior</small><b>Cierre</b></a><a class="nx" href="#acerca"><small>Siguiente →</small><b>Acerca del blog</b></a></div></article>
+
+<article class="page" id="p-acerca" data-id="acerca"><nav class="crumb"><a href="#inicio">Inicio</a> › <span>Acerca de</span></nav>
+<section><div class="sec-head"><div><div class="sec-label">Acerca del blog</div><h2>Bitácora Minero-Ambiental</h2></div></div>
+<p class="body">Este blog académico reúne el texto expositivo elaborado para el curso Comunicación y Redacción Científica 2026-2. La entrada analiza cómo los modelos de lenguaje pueden apoyar la extracción estructurada de las obligaciones ambientales contenidas en los instrumentos de gestión ambiental del subsector minero en el Perú.</p>
+<div class="about">
+<div><span class="label">Curso</span>Comunicación y Redacción Científica 2026-2</div>
+<div><span class="label">Actividad</span>Evaluación continua 3</div>
+<div><span class="label">Integrante</span>Quispe Huaman, Edgar Aldair</div>
+<div><span class="label">ID</span>100220055</div>
+</div></section>
+<div class="pager"><a class="pv" href="#referencias"><small>← Anterior</small><b>Referencias</b></a><a class="nx" href="#inicio"><small>Volver →</small><b>Inicio</b></a></div></article>
+</div>
+<aside class="side"><span class="label">En esta entrada</span><ol><li><a href="#introduccion" data-toc="introduccion"><span>I</span>Introducción</a></li><li><a href="#subtema-1" data-toc="subtema-1"><span>01</span>Los IGA como fuente de obligaciones</a></li><li><a href="#subtema-2" data-toc="subtema-2"><span>02</span>Límites de la revisión manual</a></li><li><a href="#subtema-3" data-toc="subtema-3"><span>03</span>Modelos de lenguaje y extracción</a></li><li><a href="#subtema-4" data-toc="subtema-4"><span>04</span>Adaptación: zero-shot, few-shot, LoRA y QLoRA</a></li><li><a href="#subtema-5" data-toc="subtema-5"><span>05</span>Evaluación frente a la revisión experta</a></li><li><a href="#cierre" data-toc="cierre"><span>C</span>Cierre</a></li><li><a href="#referencias" data-toc="referencias"><span>R</span>Referencias</a></li></ol><p class="hint">Usa las flechas ← → del teclado para pasar de página.</p></aside>
+</div></main>
+<footer><span>Bitácora Minero-Ambiental · Blog académico</span><span>Comunicación y Redacción Científica 2026-2 · Evaluación continua 3</span></footer>
+<script>
+{
+const order=["inicio",...["introduccion", "subtema-1", "subtema-2", "subtema-3", "subtema-4", "subtema-5", "cierre", "referencias"],"acerca"];
+const pages=[...document.querySelectorAll(".page")];
+const layout=document.getElementById("layout"),mast=document.querySelector(".masthead");
+const bar=document.getElementById("bar"),nav=document.getElementById("nav"),btn=document.getElementById("menuBtn");
+const homeOnly=[...document.querySelectorAll(".only-home")];
+function show(){
+  let id=(location.hash||"#inicio").slice(1); if(!order.includes(id)) id="inicio";
+  pages.forEach(p=>p.classList.toggle("on",p.dataset.id===id));
+  const home=id==="inicio";
+  homeOnly.forEach(e=>e.style.display=home?"":"none");
+  mast.classList.toggle("home",home); layout.classList.toggle("home",home);
+  const k=order.indexOf(id);
+  bar.style.width=(id==="inicio"?0:Math.min(100,k/(order.length-2)*100))+"%";
+  document.querySelectorAll("[data-toc]").forEach(a=>{const j=order.indexOf(a.dataset.toc);a.classList.toggle("on",j===k);a.classList.toggle("done",j<k)});
+  const sect=home?"inicio":id==="referencias"?"referencias":id==="acerca"?"acerca":"entrada";
+  document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav===sect));
+  nav.classList.remove("open"); btn.setAttribute("aria-expanded","false");
+  const t=document.querySelector(".page.on h2"); document.title=(home?"Inicio":(t?t.textContent:""))+" · Bitácora Minero-Ambiental";
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);
+btn.addEventListener("click",()=>{const o=nav.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea")) return;
+  const id=(location.hash||"#inicio").slice(1),k=Math.max(0,order.indexOf(id));
+  if(e.key==="ArrowRight"&&k<order.length-1) location.hash=order[k+1];
+  if(e.key==="ArrowLeft"&&k>0) location.hash=order[k-1];
+});
+show();
+}
+</script>
+</body>
+</html>
